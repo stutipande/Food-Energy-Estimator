@@ -25,7 +25,7 @@ def download_and_process(url):
   except (requests.RequestException, UnidentifiedImageError, OSError):
     return None  # skip bad images
 
-def build_cache(urls, labels, save_path="food_100k_cache/batch", batch_size=1000):
+def build_cache(urls, labels, save_path="food_100k_cache/batch_features", batch_size=1000):
     tensors = []
     out_labels = []
     for i, url in enumerate(tqdm(urls)):
@@ -36,7 +36,7 @@ def build_cache(urls, labels, save_path="food_100k_cache/batch", batch_size=1000
         if (i+1) % batch_size == 0:
             # Save incrementally to avoid memory blowup
             torch.save(tensors, f"{save_path}_{(i+1) // batch_size}.pt")
-            torch.save(out_labels, f"{save_path}_labels_{(i+1) // batch_size}.pt")
+            # torch.save(out_labels, f"{save_path}_labels_{(i+1) // batch_size}.pt")
             tensors = []
     if tensors:
         torch.save(tensors, f"{save_path}_final.pt")
@@ -165,13 +165,13 @@ def image_feature_extract(image):
 
 parser = argparse.ArgumentParser()
 
-parser.add_argument("--ds", "-dataset_path",)
+# parser.add_argument("--ds", "-dataset_path",)
 parser.add_argument("--bs", "-batch_size",)
 parser.add_argument("--s", "-start_index",)
 
 args = parser.parse_args()
 
-dataset_path = args.dataset_path
+# dataset_path = args.dataset_path
 batch_size = args.batch_size
 start_index = args.start_index
 
