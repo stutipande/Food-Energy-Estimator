@@ -7,6 +7,9 @@ from torchvision.transforms import v2
 import argparse
 from datasets import load_dataset
 
+import ssl
+ssl._create_default_https_context = ssl._create_unverified_context
+
 # Define transform
 transform = v2.Compose([
     v2.ToImage(),
@@ -172,8 +175,8 @@ parser.add_argument("--s", "-start_index",)
 args = parser.parse_args()
 
 # dataset_path = args.dataset_path
-batch_size = args.batch_size
-start_index = args.start_index
+batch_size = args.bs
+start_index = args.s
 
 dataset = load_dataset("Codatta/MM-Food-100K", split='train')
 
