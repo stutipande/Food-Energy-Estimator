@@ -7,6 +7,12 @@ from torchvision.transforms import v2
 import argparse
 from datasets import load_dataset
 
+import skimage.feature as feat
+import skimage.color as color
+import skimage.draw as draw
+import torchvision.transforms.functional as visF
+import numpy as np
+
 import ssl
 ssl._create_default_https_context = ssl._create_unverified_context
 
@@ -28,21 +34,29 @@ def download_and_process(url):
   except (requests.RequestException, UnidentifiedImageError, OSError):
     return None  # skip bad images
 
-def build_cache(urls, labels, save_path="food_100k_cache/batch_features", batch_size=1000):
+def build_cache(urls, labels, start_index, save_path="food_100k_cache/batch_", batch_size=1000):
+    features = []
     tensors = []
     out_labels = []
     for i, url in enumerate(tqdm(urls)):
         t = download_and_process(url)
         if t is not None:
-            tensors.append(image_feature_extract(t)[0])
+            tensors.append(t)
+            features.append(image_feature_extract(t)[0])
             out_labels.append(labels[i])
         if (i+1) % batch_size == 0:
             # Save incrementally to avoid memory blowup
-            torch.save(tensors, f"{save_path}_{(i+1) // batch_size}.pt")
-            # torch.save(out_labels, f"{save_path}_labels_{(i+1) // batch_size}.pt")
+            torch.save(tensors, f"{save_path}_images_{(start_index // batch_size) + 1}.pt")
+            torch.save(features, f"{save_path}_features_{(start_index // batch_size) + 1}.pt")
+            torch.save(out_labels, f"{save_path}_labels_{(start_index // batch_size) + 1}.pt")
+            features = []
+            out_labels = []
             tensors = []
-    if tensors:
-        torch.save(tensors, f"{save_path}_final.pt")
+    if features:
+        torch.save(tensors, f"{save_path}_images_final.pt")
+        torch.save(features, f"{save_path}_features_final.pt")
+        torch.save(out_labels, f"{save_path}_labels_final.pt")
+
 
 
 def skew(image):
@@ -175,9 +189,9 @@ parser.add_argument("--s", "-start_index",)
 args = parser.parse_args()
 
 # dataset_path = args.dataset_path
-batch_size = args.bs
-start_index = args.s
+batch_size = int(args.bs)
+start_index = int(args.s)
 
 dataset = load_dataset("Codatta/MM-Food-100K", split='train')
 
-build_cache(dataset["image_url"][start_index:start_index+batch_size], dataset["nutritional_profile"][start_index:start_index+batch_size], batch_size=batch_size)
+build_cache(dataset["image_url"][start_index:start_index+batch_size], dataset["nutritional_profile"][start_index:start_index+batch_size], start_index, batch_size=batch_size)
