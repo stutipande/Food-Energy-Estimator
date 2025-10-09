@@ -39,7 +39,7 @@ def concat_features(in_dir, out_file):
             ]
 
             # Now it's safe to concatenate
-            all_data.append(torch.tensor(instance).half())
+            all_data.append(torch.tensor(instance))
 
     torch.save(all_data, out_file)
 
