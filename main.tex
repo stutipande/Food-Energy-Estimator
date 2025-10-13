@@ -1,14 +1,98 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+\documentclass[11pt]{article}
 
-\title{SML Project}
-\author{Cameron Taylor}
-\date{September 2025}
+% ------------------------------------------------
+% Packages
+% ------------------------------------------------
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\bibliographystyle{naturemag}         % For bibliography
+\setlength{\bibsep}{0pt plus 0.3ex}
+\renewcommand{\bibfont}{\small}
+\usepackage{geometry}        % For adjusting margins
+\usepackage{times}           % For Times New Roman font
+\usepackage{float}           % For controlling float positions
+\usepackage{booktabs}        % For professional-looking tables
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{color}
+\usepackage{authblk}
 
+% ------------------------------------------------
+% Page Setup
+% ------------------------------------------------
+\geometry{margin=0.7in}
+
+% ------------------------------------------------
+% Title and Author Information
+% ------------------------------------------------
+\title{Your Paper Title Here}
+% \author{
+%   Cameron Taylor \thanks{Corresponding author: \texttt{taylorcj@student.unimelb.edu.au}} \\
+%   \normalsize University of Melbourne \\
+%   \and
+%   Stuti Pande \\
+%   \normalsize University of Melbourne \\
+%   \and 
+%   Duc Minh Nguyen
+%   % Add more authors if necessary
+% }
+\author[1]{Cameron Taylor (1173056)}
+\author[1]{Stuti Pande}
+\author[1]{Duc Minh Nguyen}
+
+\affil[1]{University of Melbourne}
+
+% \date{\today}
+
+% ------------------------------------------------
+% Document Begins
+% ------------------------------------------------
 \begin{document}
 
 \maketitle
 
-\section{Introduction}
+% ------------------------------------------------
+% Abstract
+% ------------------------------------------------
+% \begin{abstract}
+% Provide a concise summary of the entire paper (150-250 words).
+% Include background, methods, results, and conclusions.
+% \end{abstract}
 
+% Optionally, you can add keywords
+% \vspace{0.5cm}
+% \noindent\textbf{Keywords:} Keyword1, Keyword2, Keyword3
+
+% ------------------------------------------------
+% Main Content
+
+\section{Introduction}
+The goal for this project is to successfully approximate the nutritional content of food from images of those food items. Nutritional here refers the the macronutrients, i.e. fat, protein, carbohydrates, along with the total energy content of the dish.
+
+The dataset used was MM-Food-100K \citep{dong_mm-food-100k_2025}, a dataset consisting of 100,000 human-labelled images of a range of foods. This dataset is a public subset of a larger 1.2 million image dataset. This dataset was crowdsourced using the Codatta contribution model from 87,000 contributors.
+
+\section{Literature Review}
+Obesity has been described by the World Health Organisation as a global health crysis, with worlwide adult obesity have doubled and adolescent obesity quadrupled since the 1990s \citep{world_health_organisation_obesity_2025}. The associated health concerns, e.g. heightened risk for diseases such as heart disease, stroke, and economic impacts, estimated to be $\sim$ 100 USD per person in US, depending on gender and obeseity category, on absentee costs alone \citep{trogdon_indirect_2008}. 
+
+Adherence to a healthy balanced diet is important to reduce the risk of obesity or metabolic syndrome \citep{tiffon_impact_2018, de_toro-martin_precision_2017}. Traditionally, clinicians and researchers used recall or manual record-keeping methods to form a record of nutritional intake, but these can be tedious and inaccurate, leading to low adherance, especially in children and adolescents \citep{tabacchi_dietary_2019}.
+
+
+% ------------------------------------------------
+\section{Data}
+The dataset was found here: \texttt{https://huggingface.co/datasets/Codatta/MM-Food-100K}, and is publicly available.
+% ------------------------------------------------
+% References
+% ------------------------------------------------
+\bibliography{references, references_cam}
+
+% ------------------------------------------------
+% Appendices (Optional)
+% ------------------------------------------------
+\appendix
+
+% ------------------------------------------------
+% Document Ends
+% ------------------------------------------------
 \end{document}

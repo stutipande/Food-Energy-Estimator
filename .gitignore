@@ -1,7 +1,13 @@
-# Ignore all data 
-food_100k_cache/*
-food_100k_cache.zip
-
 # Ignore slurm and related scrips
 *.sh
 slurm_logs/*
+=======
+food_100k_cache/*
+food_100k_cache.zip
+logs/*
+*.zip
+*.sh
+*.DS_Store
+huggingface*
+*.pt
+.vscode/*
