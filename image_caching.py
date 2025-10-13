@@ -37,18 +37,21 @@ def download_and_process(url):
         return None  # skip bad images
 
 
-def build_cache(urls, labels, save_index, save_path="food_100k_cache/batch", batch_size=1000):
+def build_cache(urls, nutritional_info, dish_name, save_index, save_path="food_100k_cache/batch", batch_size=1000):
     tensors = []
     out_labels = []
+    dish_names = []
     for i, url in enumerate(tqdm(urls)):
         t = download_and_process(url)
         if t is not None:
             tensors.append(t)
-            out_labels.append(labels[i])
+            out_labels.append(nutritional_info[i])
+            dish_names.append(dish_name[i])
         if (i + 1) % batch_size == 0:
             # Save incrementally to avoid memory blowup
             torch.save(tensors, f"{save_path}_{(save_index+1) // batch_size}.pt")
             torch.save(out_labels, f"{save_path}_labels_{(save_index+1) // batch_size}.pt")
+            torch.save(dish_names, f"{save_path}_dish_names_{(save_index+1) // batch_size}.pt")
             tensors = []
     if tensors:
         torch.save(tensors, f"{save_path}_final.pt")
@@ -87,6 +90,7 @@ end = min(int(start_index + batch_size), len(dataset))
 build_cache(
     dataset["image_url"][start:end],
     dataset["nutritional_profile"][start:end],
+    dataset["dish_name"][start:end],
     save_index=end,
     batch_size=batch_size,
 )
