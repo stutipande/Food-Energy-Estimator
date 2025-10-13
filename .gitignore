@@ -1,2 +1,7 @@
 # Ignore all data 
 food_100k_cache/*
+food_100k_cache.zip
+
+# Ignore slurm and related scrips
+*.sh
+slurm_logs/*
