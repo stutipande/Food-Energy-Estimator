@@ -11,3 +11,4 @@ logs/*
 huggingface*
 *.pt
 .vscode/*
+.ipynb_checkpoints*
